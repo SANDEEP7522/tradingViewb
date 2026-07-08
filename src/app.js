@@ -2,6 +2,7 @@ import express from 'express'
 import cors from 'cors'
 import dotenv from 'dotenv'
 import db from './db/index.js'
+import nfoRoutes from './routes/nfoRoutes.js'
 
 dotenv.config()
 
@@ -21,6 +22,19 @@ app.get('/api/health/db', (_req, res) => {
   } catch (err) {
     res.status(500).json({ status: 'error', message: err.message })
   }
+})
+
+app.use('/api/nfo', nfoRoutes)
+
+// 404
+app.use((_req, res) => {
+  res.status(404).json({ message: 'Route not found' })
+})
+
+// central error handler
+app.use((err, _req, res, _next) => {
+  console.error(err)
+  res.status(500).json({ status: 'error', message: err.message })
 })
 
 export default app
